@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="0 ; url = './html/index.html'" />
+    <title>Afristudioz</title>
+    <link rel="shortcut icon" type="image/png" href="./assets/images/fave icon.png" />
+    <link rel="stylesheet" href="./assets/libs/owl.carousel/dist/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="./assets/libs/aos-master/dist/aos.css">
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+
+<body>
+    <!-- NOTE: Please go to the './html/index.html' file to edit -->
+
+<!-- Payment Modal -->
+<div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold" id="paymentModalLabel">Pay with <span id="paymentMethodName" class="text-primary"></span></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="card bg-light-gray border-0 mb-4">
+          <div class="card-body">
+            <h6 class="fw-bold mb-1">Plan: <span id="paymentPlanName" class="fw-normal"></span></h6>
+            <h6 class="fw-bold mb-0">Suggested Total: <span id="paymentPrice" class="fw-normal text-success"></span></h6>
+          </div>
+        </div>
+        <form id="paymentForm">
+          <div class="mb-3">
+            <label for="phoneNumber" class="form-label fw-bold">Phone Number</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white fw-bold">+255</span>
+              <input type="tel" class="form-control" id="phoneNumber" placeholder="718 123 246" required pattern="^[0-9]{9}$" title="Enter exactly 9 digits after the country code. Example: 718123246">
+            </div>
+            <div class="form-text">Enter your 9-digit mobile number avoiding the leading zero.</div>
+          </div>
+          <div class="mb-3">
+            <label for="paymentAmount" class="form-label fw-bold">Amount of Money (Tsh)</label>
+            <input type="number" class="form-control" id="paymentAmount" placeholder="e.g. 30000" required min="1000">
+            <div class="form-text">Enter the exact amount of money to transfer for this subscription.</div>
+          </div>
+          <button type="button" class="btn btn-primary w-100 fw-bold py-2 mt-2 mb-2" onclick="alert('Transaction initiated successfully for ' + document.getElementById('paymentAmount').value + ' Tsh via ' + document.getElementById('paymentMethodName').innerText + '!')" data-bs-dismiss="modal">Confirm Payment</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function openPaymentModal(element, provider) {
+    const card = element.closest('.card');
+    let planName = 'Subscription';
+    let price = '';
+    if(card) {
+        const h5 = card.querySelector('h5');
+        if(h5) planName = h5.innerText;
+        const h3List = card.querySelectorAll('h3');
+        // The last h3 is the actual price in the pricing cards
+        if(h3List.length > 0) price = h3List[h3List.length - 1].innerText;
+    }
+    document.getElementById('paymentMethodName').innerText = provider;
+    document.getElementById('paymentPlanName').innerText = planName;
+    document.getElementById('paymentPrice').innerText = price;
+}
+</script>
+
+</body>
+
+</html>
